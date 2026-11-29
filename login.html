@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Bella Tavola</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #f6f1e8;
+            color: #171713;
+            font-family: Arial, sans-serif;
+        }
+        
+        header {
+            height: 85px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #ded8cc;
+        }
+        
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: bold;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .author {
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+        
+        header a {
+            color: #66734e;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .auth-section {
+            min-height: calc(100vh - 85px);
+            padding: 55px 8%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 65px;
+            align-items: center;
+        }
+        
+        .photo {
+            height: 540px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .photo-caption {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 25px;
+        }
+        
+        .form-area {
+            max-width: 420px;
+            width: 100%;
+            margin: auto;
+        }
+        
+        .welcome {
+            color: #66734e;
+            letter-spacing: 3px;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            color: #77736b;
+            font-size: 14px;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+        
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 23px;
+            border: 1px solid #d8d1c5;
+            background: #fffdf8;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        input:focus {
+            border-color: #66734e;
+        }
+        
+        button {
+            width: 100%;
+            padding: 17px;
+            background: #66734e;
+            color: white;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 2px;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background: #505c3d;
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        #message {
+            margin-top: 18px;
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        .bottom-text {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #77736b;
+        }
+        
+        .bottom-text a {
+            color: #66734e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 750px) {
+            .auth-section {
+                grid-template-columns: 1fr;
+                padding: 30px 6%;
+            }
+            .photo {
+                height: 300px;
+            }
+            .author {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Bella Tavola</div>
+
+        <div class="header-right">
+            <span class="author">NURKABEK NAZERKE</span>
+            <a href="index.html">На главную</a>
+        </div>
+    </header>
+
+    <main class="auth-section">
+
+        <div class="photo">
+            <img src="images/delpapa.png" alt="Интерьер ресторана">
+            <div class="photo-caption">
+                Вкус Италии. Традиции и уют.
+            </div>
+        </div>
+
+        <div class="form-area">
+
+            <div class="welcome">BENVENUTI A BELLA TAVOLA</div>
+
+            <h1>С возвращением</h1>
+
+            <p class="subtitle">
+                Войдите в свой аккаунт, чтобы продолжить знакомство с Bella Tavola.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="username">Имя пользователя</label>
+                <input type="text" id="username" placeholder="Введите логин" autocomplete="username" required>
+
+                <label for="password">Пароль</label>
+                <input type="password" id="password" placeholder="Введите пароль" autocomplete="current-password" required>
+
+                <button type="submit" id="loginButton">
+                    ВОЙТИ В АККАУНТ
+                </button>
+
+            </form>
+
+            <div id="message"></div>
+
+            <div class="bottom-text">
+                Нет аккаунта?
+                <a href="register.html">Зарегистрироваться</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const message = document.getElementById('message');
+        const loginButton = document.getElementById('loginButton');
+
+        async function checkLogin() {
+            try {
+                const response = await fetch('/api/me');
+
+                if (response.ok) {
+                    window.location.href = 'profile.html';
+                }
+            } catch (error) {
+                console.error('Ошибка проверки авторизации:', error);
+            }
+        }
+
+        checkLogin();
+
+        loginForm.addEventListener('submit', async(event) => {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            message.textContent = '';
+
+            loginButton.disabled = true;
+            loginButton.textContent = 'ВХОД...';
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                message.textContent = data.message || 'Не удалось войти.';
+                message.style.color = response.ok ? '#66734e' : '#b94c35';
+
+                if (response.ok) {
+                    loginButton.textContent = 'УСПЕШНЫЙ ВХОД';
+
+                    setTimeout(() => {
+                        window.location.href = 'profile.html';
+                    }, 700);
+                }
+
+            } catch (error) {
+                message.textContent = 'Ошибка соединения с сервером.';
+                message.style.color = '#b94c35';
+            } finally {
+                if (!message.textContent.includes('Успешно')) {
+                    loginButton.disabled = false;
+                    loginButton.textContent = 'ВОЙТИ В АККАУНТ';
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>

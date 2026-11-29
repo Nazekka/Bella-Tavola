@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | Bella Tavola</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #f6f1e8;
+            color: #171713;
+            font-family: Arial, sans-serif;
+        }
+        
+        header {
+            padding: 25px 7%;
+            border-bottom: 1px solid #ded8cc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: bold;
+        }
+        
+        header a {
+            color: #66734e;
+            text-decoration: none;
+        }
+        
+        main {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 40px;
+            background: #fffdf8;
+            border: 1px solid #e3dccf;
+        }
+        
+        .welcome {
+            color: #66734e;
+            letter-spacing: 3px;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+        
+        h1,
+        h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+        }
+        
+        h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .description {
+            color: #77736b;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        
+        .user-info {
+            padding: 20px;
+            background: #f6f1e8;
+            margin-bottom: 30px;
+            line-height: 2;
+        }
+        
+        .user-info strong {
+            display: inline-block;
+            min-width: 170px;
+        }
+        
+        .section {
+            border-top: 1px solid #ded8cc;
+            padding-top: 28px;
+            margin-top: 28px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8d1c5;
+            background: #fffdf8;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        input:focus {
+            border-color: #66734e;
+        }
+        
+        button {
+            padding: 14px 25px;
+            background: #66734e;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background: #505c3d;
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .admin-link {
+            display: inline-block;
+            padding: 15px 25px;
+            background: #171713;
+            color: white;
+            text-decoration: none;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .admin-link:hover {
+            background: #505c3d;
+        }
+        
+        .logout-button {
+            background: #b94c35;
+        }
+        
+        .logout-button:hover {
+            background: #913b29;
+        }
+        
+        #message,
+        #profileMessage,
+        #passwordMessage {
+            margin-top: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .hint {
+            color: #77736b;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+        
+        @media (max-width: 600px) {
+            main {
+                margin: 25px 15px;
+                padding: 25px 20px;
+            }
+            header {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 31px;
+            }
+            .user-info strong {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Bella Tavola</div>
+        <a href="index.html">На главную</a>
+    </header>
+
+    <main>
+
+        <div class="welcome">BENVENUTI A BELLA TAVOLA</div>
+
+        <h1>Личный кабинет</h1>
+
+        <p class="description">
+            Добро пожаловать! Здесь вы можете просматривать и изменять данные своей учётной записи.
+        </p>
+
+        <div class="user-info">
+            <p><strong>Имя пользователя:</strong> <span id="username">Загрузка...</span></p>
+            <p><strong>Фамилия:</strong> <span id="surname">Загрузка...</span></p>
+            <p><strong>Роль:</strong> <span id="role">Загрузка...</span></p>
+            <p><strong>Последний вход:</strong> <span id="lastLogin">Загрузка...</span></p>
+        </div>
+
+        <div id="adminArea" style="display: none;">
+            <a href="admin.html" class="admin-link">Панель администратора</a>
+        </div>
+
+        <section class="section">
+            <h2>Редактировать профиль</h2>
+
+            <form id="profileForm">
+
+                <div class="form-group">
+                    <label for="editUsername">Имя пользователя</label>
+                    <input type="text" id="editUsername" required minlength="3">
+                </div>
+
+                <div class="form-group">
+                    <label for="editSurname">Фамилия</label>
+                    <input type="text" id="editSurname" required>
+                </div>
+
+                <button type="submit" id="saveProfileButton">
+                СОХРАНИТЬ ИЗМЕНЕНИЯ
+            </button>
+
+            </form>
+
+            <p id="profileMessage"></p>
+        </section>
+
+        <section class="section">
+            <h2>Изменить пароль</h2>
+
+            <form id="passwordForm">
+
+                <div class="form-group">
+                    <label for="oldPassword">Текущий пароль</label>
+                    <input type="password" id="oldPassword" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">Новый пароль</label>
+                    <input type="password" id="newPassword" required>
+                    <p class="hint">
+                        Минимум 8 символов, буквы и цифры.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Подтвердите новый пароль</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+
+                <button type="submit" id="changePasswordButton">
+                ИЗМЕНИТЬ ПАРОЛЬ
+            </button>
+
+            </form>
+
+            <p id="passwordMessage"></p>
+        </section>
+
+        <section class="section">
+            <button class="logout-button" id="logoutButton">
+            ВЫЙТИ ИЗ АККАУНТА
+        </button>
+
+            <p id="message"></p>
+        </section>
+
+    </main>
+
+    <script>
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/me');
+
+                if (!response.ok) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const user = await response.json();
+
+                document.getElementById('username').textContent = user.username;
+                document.getElementById('surname').textContent = user.surname || '-';
+
+                document.getElementById('role').textContent =
+                    user.role === 'admin' ? 'Администратор' : 'Пользователь';
+
+                if (user.last_login) {
+                    const date = new Date(user.last_login);
+
+                    document.getElementById('lastLogin').textContent =
+                        isNaN(date.getTime()) ? user.last_login : date.toLocaleString('ru-RU');
+                } else {
+                    document.getElementById('lastLogin').textContent = 'Первый вход';
+                }
+
+                document.getElementById('editUsername').value = user.username;
+                document.getElementById('editSurname').value = user.surname || '';
+
+                if (user.role === 'admin') {
+                    document.getElementById('adminArea').style.display = 'block';
+                }
+
+            } catch (error) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', async(event) => {
+            event.preventDefault();
+
+            const username = document.getElementById('editUsername').value.trim();
+            const surname = document.getElementById('editSurname').value.trim();
+            const message = document.getElementById('profileMessage');
+            const button = document.getElementById('saveProfileButton');
+
+            button.disabled = true;
+            message.textContent = '';
+
+            try {
+                const response = await fetch('/api/profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username,
+                        surname
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Не удалось обновить профиль');
+                }
+
+                message.style.color = '#66734e';
+                message.textContent = data.message || 'Профиль успешно обновлён.';
+
+                await loadProfile();
+
+            } catch (error) {
+                message.style.color = '#b94c35';
+                message.textContent = error.message;
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        document.getElementById('passwordForm').addEventListener('submit', async(event) => {
+            event.preventDefault();
+
+            const oldPassword = document.getElementById('oldPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            const message = document.getElementById('passwordMessage');
+            const button = document.getElementById('changePasswordButton');
+
+            message.textContent = '';
+
+            if (newPassword.length < 8 ||
+                !/[A-Za-zА-Яа-яЁё]/.test(newPassword) ||
+                !/[0-9]/.test(newPassword)) {
+                message.style.color = '#b94c35';
+                message.textContent = 'Новый пароль должен содержать минимум 8 символов, буквы и цифры.';
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                message.style.color = '#b94c35';
+                message.textContent = 'Новые пароли не совпадают.';
+                return;
+            }
+
+            button.disabled = true;
+
+            try {
+                const response = await fetch('/api/change-password', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        oldPassword,
+                        newPassword,
+                        confirmPassword
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Не удалось изменить пароль');
+                }
+
+                message.style.color = '#66734e';
+                message.textContent = data.message || 'Пароль успешно изменён.';
+
+                document.getElementById('passwordForm').reset();
+
+            } catch (error) {
+                message.style.color = '#b94c35';
+                message.textContent = error.message;
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        document.getElementById('logoutButton').addEventListener('click', async() => {
+            try {
+                const response = await fetch('/api/logout', {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    window.location.href = 'index.html';
+                } else {
+                    document.getElementById('message').textContent =
+                        'Не удалось выполнить выход.';
+                }
+
+            } catch (error) {
+                document.getElementById('message').textContent =
+                    'Ошибка соединения с сервером.';
+            }
+        });
+
+        loadProfile();
+    </script>
+
+</body>
+
+</html>

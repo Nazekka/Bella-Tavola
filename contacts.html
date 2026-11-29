@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="Контакты Bella Tavola" name="description" />
+    <title>
+        Контакты — Bella Tavola
+    </title>
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- Лабораторная работа №2: адаптивная вёрстка CSS3 -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a class="brand" href="index.html">
+     Bella Tavola
+     <small>
+      NURKABEK NAZERKE
+     </small>
+    </a>
+            <nav aria-label="Основная навигация">
+                <ul class="nav">
+                    <li>
+                        <a href="index.html">
+        Главная
+       </a>
+                    </li>
+                    <li>
+                        <a href="about.html">
+        О нас
+       </a>
+                    </li>
+                    <li>
+                        <a href="services.html">
+        Меню
+       </a>
+                    </li>
+
+                    <li>
+                        <a href="login.html">
+        Аккаунт
+    </a>
+                    </li>
+
+                    <li>
+                        <a class="active reserve" href="contacts.html">
+        Забронировать
+       </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="page-head">
+            <div class="container">
+                <div class="kicker">
+                    Contact
+                </div>
+                <h1>
+                    Будем рады вам
+                </h1>
+                <p>
+                    Оставьте заявку
+                </p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container contact-grid">
+                <aside class="contact-card">
+                    <h2>
+                        Контакты
+                    </h2>
+
+                    <ul class="contact-list">
+                        <li>
+                            <span>
+         Адрес
+        </span> Алматы, ул. Панфилова, 25
+                        </li>
+                        <li>
+                            <span>
+         Телефон
+        </span> +7 (700) 000-00-00
+                        </li>
+                        <li>
+                            <span>
+         E-mail
+        </span> nurkabeknazerke@gmail.com
+                        </li>
+                        <li>
+                            <span>
+         Время работы
+        </span> Ежедневно, 12:00–00:00
+                        </li>
+                    </ul>
+                </aside>
+                <article class="form">
+                    <form action="#" method="post">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="name">
+          ФИО *
+         </label>
+                                <input id="name" name="name" placeholder="Введите ФИО" required="" type="text" />
+                            </div>
+                            <div class="field">
+                                <label for="email">
+          E-mail *
+         </label>
+                                <input id="email" name="email" placeholder="example@mail.com" required="" type="email" />
+                            </div>
+                            <div class="field">
+                                <label for="phone">
+          Телефон *
+         </label>
+                                <input id="phone" name="phone" pattern="[+0-9 ()-]{10,}" placeholder="+7 (___) ___-__-__" required="" type="tel" />
+                            </div>
+                            <div class="field">
+                                <label for="topic">
+          Тема сообщения *
+         </label>
+                                <select id="topic" name="topic" required="">
+          <option value="">
+           Выберите тему
+          </option>
+          <option>
+           Бронирование
+          </option>
+          <option>
+           Вопрос по меню
+          </option>
+          <option>
+           Отзыв
+          </option>
+          <option>
+           Мероприятие
+          </option>
+         </select>
+                            </div>
+                            <div class="field full">
+                                <label for="message">
+          Сообщение *
+         </label>
+                                <textarea id="message" name="message" placeholder="Напишите ваше сообщение..." required=""></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-dark" type="submit">
+         Отправить
+        </button>
+                            <button class="btn" type="reset">
+         Очистить
+        </button>
+                        </div>
+                    </form>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>
+     © 2026 Bella Tavola
+    </span>
+            <span>
+     Основатель сайта:
+     <strong>
+      НУРКАБЕК НАЗЕРКЕ
+     </strong>
+    </span>
+        </div>
+    </footer>
+</body>
+
+</html>
